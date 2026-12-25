@@ -22,14 +22,55 @@ TokenNova Network Token 对接助手。帮助客户在 Grok Build、Cursor、Cla
 
 ## 快速开始
 
-### 1. 安装依赖
+### 方式一：使用 npm 包（推荐，客户无需下载源码）
 
-```bash
-cd tokennova-mcp
-npm install
+在 MCP 客户端配置中直接使用：
+
+```json
+{
+  "mcpServers": {
+    "tokennova": {
+      "command": "npx",
+      "args": ["-y", "tokennova-mcp"],
+      "env": {
+        "TOKENNOVA_ENV": "sandbox",
+        "TOKENNOVA_SID": "你的SID",
+        "TOKENNOVA_KEY_ID": "你的KeyID",
+        "TOKENNOVA_SECRET_KEY": "你的32位密钥",
+        "TOKENNOVA_SIGN_TYPE": "SHA256",
+        "TOKENNOVA_WEBHOOK": "https://your-webhook.example.com/tokennova"
+      }
+    }
+  }
+}
 ```
 
-### 2. 配置环境变量
+客户执行一次 `npx -y tokennova-mcp` 即可自动安装并运行，无需手动下载或 build。
+
+### 方式二：从源码安装（开发者）
+
+```bash
+git clone https://github.com/jiaxli/tokennova-mcp.git
+cd tokennova-mcp
+npm install
+npm run build
+```
+
+然后在 MCP 配置中指向本地路径：
+
+```json
+{
+  "mcpServers": {
+    "tokennova": {
+      "command": "node",
+      "args": ["/绝对路径/tokennova-mcp/dist/index.js"],
+      "env": { ... }
+    }
+  }
+}
+```
+
+### 配置环境变量
 
 在 MCP 客户端配置里通过 `env` 传入（推荐），或本地使用 `.env`（开发时）：
 
