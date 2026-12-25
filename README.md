@@ -4,7 +4,11 @@ TokenNova Network Token 对接助手。在支持 MCP 的 AI 编程工具（Grok 
 
 ## 客户快速开始（推荐：从 GitHub 安装）
 
+按下面 5 步操作即可完成安装。开始前请确认电脑上已安装 Node.js 18 或更高版本（安装 Node.js 时会同时安装 npm）。
+
 ### 第 1 步：从 GitHub 获取源码并构建
+
+打开终端，依次执行：
 
 ```bash
 git clone https://github.com/jiaxli/tokennova-mcp.git
@@ -13,6 +17,8 @@ npm install
 npm run build
 ```
 
+执行完成后，`tokennova-mcp` 目录下会生成 `dist/index.js`，这就是 MCP 客户端要启动的文件。
+
 ### 第 2 步：创建配置文件
 
 在你的项目根目录创建文件 **`.cursor/mcp.json`**（Grok Build / Cursor 使用此文件名）。
@@ -20,6 +26,8 @@ npm run build
 如果是其他工具，文件名可能不同：
 - Claude Desktop：通常在应用设置里添加，或使用 `claude_desktop_config.json`
 - Windsurf / 其他：参考对应工具的 MCP 配置文档
+
+如果配置文件已经存在，不要覆盖整个文件，只需在已有的 `mcpServers` 中加入下面的 `tokennova` 这一项。
 
 ### 第 3 步：填入以下内容
 
@@ -43,6 +51,10 @@ npm run build
   }
 }
 ```
+
+`/absolute/path/to/tokennova-mcp/dist/index.js` 是一个占位路径，需要换成你电脑上 `dist/index.js` 的完整路径。获取方法：在终端进入第 1 步克隆下来的 `tokennova-mcp` 目录，执行 `pwd`，把输出的路径后面加上 `/dist/index.js`。例如 `pwd` 输出 `/Users/yourname/tokennova-mcp`，这里就填 `/Users/yourname/tokennova-mcp/dist/index.js`。
+
+另外，把 `你的店铺编号`、`你的KeyID`、`你的32位签名密钥` 换成你自己的值，`TOKENNOVA_WEBHOOK` 换成你的 Webhook 地址；暂时没有 Webhook 地址时，可以删掉 `TOKENNOVA_WEBHOOK` 这一行。
 
 ### 第 4 步：重启 MCP
 
@@ -86,31 +98,6 @@ npm run build
 | Resource | `docs://faq` | TokenNova 常见问题 |
 | Prompt | `start_integration` | 新手对接引导 |
 | Prompt | `debug_signature` | 签名问题排查引导 |
-
----
-
-## 通过 npm 安装（备选）
-
-如果不想克隆仓库，也可以直接使用 npm 上已发布的 `tokennova-mcp`，通过 `npx` 启动。配置文件的创建、重启和验证步骤与上面相同，只需把配置内容换成下面的 JSON，并替换成你自己的值：
-
-```json
-{
-  "mcpServers": {
-    "tokennova": {
-      "command": "npx",
-      "args": ["-y", "tokennova-mcp"],
-      "env": {
-        "TOKENNOVA_ENV": "sandbox",
-        "TOKENNOVA_SID": "你的店铺编号",
-        "TOKENNOVA_KEY_ID": "你的KeyID",
-        "TOKENNOVA_SECRET_KEY": "你的32位签名密钥",
-        "TOKENNOVA_SIGN_TYPE": "SHA256",
-        "TOKENNOVA_WEBHOOK": "https://your-webhook.example.com/tokennova"
-      }
-    }
-  }
-}
-```
 
 ---
 
