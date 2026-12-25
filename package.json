@@ -1,6 +1,6 @@
 {
   "name": "tokennova-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TokenNova Network Token 对接 MCP Server - 提升客户自助对接效率",
   "type": "module",
   "bin": {
