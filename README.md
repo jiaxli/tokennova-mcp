@@ -1,3 +1,9 @@
+<!--
+维护说明（仅供内部）：
+- 本文件是 GitHub 版 README，只写 GitHub 安装方式，不包含 npm 安装说明
+- 与 README.github.md 内容保持一致（GitHub 仓库首页显示的是 README.md）
+- 如需修改 npm 安装说明，请改 README.npm.md 并重新发布 npm 包
+-->
 # TokenNova MCP Server
 
 TokenNova Network Token 对接助手。在支持 MCP 的 AI 编程工具（Grok Build、Cursor、Claude Desktop、Windsurf 等）中，用自然语言完成签名生成、绑卡、查询、解绑、获取 TAVV 等操作。
