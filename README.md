@@ -2,9 +2,18 @@
 
 TokenNova Network Token 对接助手。在支持 MCP 的 AI 编程工具（Grok Build、Cursor、Claude Desktop、Windsurf 等）中，用自然语言完成签名生成、绑卡、查询、解绑、获取 TAVV 等操作。
 
-## 客户快速开始（推荐）
+## 客户快速开始（推荐：从 GitHub 安装）
 
-### 第 1 步：创建配置文件
+### 第 1 步：从 GitHub 获取源码并构建
+
+```bash
+git clone https://github.com/jiaxli/tokennova-mcp.git
+cd tokennova-mcp
+npm install
+npm run build
+```
+
+### 第 2 步：创建配置文件
 
 在你的项目根目录创建文件 **`.cursor/mcp.json`**（Grok Build / Cursor 使用此文件名）。
 
@@ -12,7 +21,7 @@ TokenNova Network Token 对接助手。在支持 MCP 的 AI 编程工具（Grok 
 - Claude Desktop：通常在应用设置里添加，或使用 `claude_desktop_config.json`
 - Windsurf / 其他：参考对应工具的 MCP 配置文档
 
-### 第 2 步：填入以下内容
+### 第 3 步：填入以下内容
 
 把下面的 JSON 复制到配置文件中，并替换成你自己的值：
 
@@ -20,8 +29,8 @@ TokenNova Network Token 对接助手。在支持 MCP 的 AI 编程工具（Grok 
 {
   "mcpServers": {
     "tokennova": {
-      "command": "npx",
-      "args": ["-y", "tokennova-mcp"],
+      "command": "node",
+      "args": ["/absolute/path/to/tokennova-mcp/dist/index.js"],
       "env": {
         "TOKENNOVA_ENV": "sandbox",
         "TOKENNOVA_SID": "你的店铺编号",
@@ -35,11 +44,11 @@ TokenNova Network Token 对接助手。在支持 MCP 的 AI 编程工具（Grok 
 }
 ```
 
-### 第 3 步：重启 MCP
+### 第 4 步：重启 MCP
 
 在 IDE 中刷新或重启 MCP 服务，使配置生效。
 
-### 第 4 步：验证
+### 第 5 步：验证
 
 在对话中说：「请调用 get_config_status」，确认返回 `ready: true`。
 
@@ -80,16 +89,28 @@ TokenNova Network Token 对接助手。在支持 MCP 的 AI 编程工具（Grok 
 
 ---
 
-## 从源码安装（开发者）
+## 通过 npm 安装（备选）
 
-```bash
-git clone https://github.com/jiaxli/tokennova-mcp.git
-cd tokennova-mcp
-npm install
-npm run build
+如果不想克隆仓库，也可以直接使用 npm 上已发布的 `tokennova-mcp`，通过 `npx` 启动。配置文件的创建、重启和验证步骤与上面相同，只需把配置内容换成下面的 JSON，并替换成你自己的值：
+
+```json
+{
+  "mcpServers": {
+    "tokennova": {
+      "command": "npx",
+      "args": ["-y", "tokennova-mcp"],
+      "env": {
+        "TOKENNOVA_ENV": "sandbox",
+        "TOKENNOVA_SID": "你的店铺编号",
+        "TOKENNOVA_KEY_ID": "你的KeyID",
+        "TOKENNOVA_SECRET_KEY": "你的32位签名密钥",
+        "TOKENNOVA_SIGN_TYPE": "SHA256",
+        "TOKENNOVA_WEBHOOK": "https://your-webhook.example.com/tokennova"
+      }
+    }
+  }
+}
 ```
-
-然后在配置文件中把 `command` 改为 `node`，`args` 指向本地的 `dist/index.js`。
 
 ---
 
