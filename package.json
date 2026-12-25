@@ -1,0 +1,37 @@
+{
+  "name": "tokennova-mcp",
+  "version": "1.0.0",
+  "description": "TokenNova Network Token 对接 MCP Server - 提升客户自助对接效率",
+  "type": "module",
+  "bin": {
+    "tokennova-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "tokennova",
+    "network-token",
+    "payment"
+  ],
+  "author": "TokenNova",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "uuid": "^11.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/uuid": "^10.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
