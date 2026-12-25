@@ -12,9 +12,11 @@ TokenNova Network Token 对接助手。帮助客户在 Grok Build、Cursor、Cla
 | Tool | `delete_network_token` | 删除 Token（解绑） |
 | Tool | `get_cryptogram` | 获取一次性 TAVV |
 | Tool | `get_config_status` | 查看当前配置是否就绪（不暴露密钥） |
+| Tool | `verify_signature` | 验证 API 响应或 Webhook 的签名 |
 | Resource | `docs://api-signing` | 签名规范摘要 |
-| Resource | `docs://network-token-guide` | 对接要点 |
-| Resource | `docs://test-cards` | 沙箱测试卡号 |
+| Resource | `docs://network-token-guide` | 对接要点（含测试卡号） |
+| Resource | `docs://signature-verification` | 响应与 Webhook 验签方法 |
+| Resource | `docs://faq` | TokenNova 常见问题（FAQ） |
 | Prompt | `start_integration` | 新手对接引导 |
 | Prompt | `debug_signature` | 签名问题排查引导 |
 
@@ -38,6 +40,7 @@ npm install
 | `TOKENNOVA_KEY_ID` | 是 | 签名密钥标识 |
 | `TOKENNOVA_SECRET_KEY` | 是 | 32 位签名密钥（沙箱/生产不同） |
 | `TOKENNOVA_SIGN_TYPE` | 否 | `SHA256`（默认）/ `SHA512` / `HMAC-SHA256` / `HMAC-SHA512` |
+| `TOKENNOVA_WEBHOOK` | 否 | 默认 Webhook 地址。创建 Token / 获取 Cryptogram 时，如果调用未指定 webhook，会自动带上此地址。留空则默认不带（适合快速测试）。 |
 
 ### 3. 在 Grok Build 中使用
 
@@ -69,7 +72,8 @@ grok mcp add tokennova -- env TOKENNOVA_SID=... TOKENNOVA_KEY_ID=... TOKENNOVA_S
         "TOKENNOVA_SID": "S005395",
         "TOKENNOVA_KEY_ID": "你的KeyID",
         "TOKENNOVA_SECRET_KEY": "你的32位密钥",
-        "TOKENNOVA_SIGN_TYPE": "SHA256"
+        "TOKENNOVA_SIGN_TYPE": "SHA256",
+        "TOKENNOVA_WEBHOOK": "https://your-webhook.example.com/tokennova"
       }
     }
   }
