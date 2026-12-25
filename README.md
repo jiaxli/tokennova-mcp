@@ -97,7 +97,7 @@ npm run build
 
 - **Webhook 更新是必须的**：Network Token 的特点之一是发卡行换卡时会推送新 Token。请订阅 `NetworkTokenStatusUpdated` webhook，并在收到时更新本地存储的 Token 信息。
 - **共享 TRID 模式**：请勿调用 `delete_network_token`，仅在本地删除映射关系即可。
-- **测试卡号**：沙箱环境可使用 `5120342233150747`（Mastercard）或 `4622943127487099`（Visa）进行测试。
+- **测试卡号**：沙箱环境可使用 `512034******0747`（Mastercard）或 `462294******7099`（Visa）进行测试。
 - **重复绑卡**：使用创建返回的 `paymentAccountReference` 进行去重，同一卡号该值不变。
 
 ---
