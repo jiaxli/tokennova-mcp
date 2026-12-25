@@ -83,62 +83,25 @@ npm run build
 | `TOKENNOVA_SIGN_TYPE` | 否 | `SHA256`（默认）/ `SHA512` / `HMAC-SHA256` / `HMAC-SHA512` |
 | `TOKENNOVA_WEBHOOK` | 否 | 默认 Webhook 地址。创建 Token / 获取 Cryptogram 时，如果调用未指定 webhook，会自动带上此地址。留空则默认不带（适合快速测试）。 |
 
-### 3. 在 Grok Build 中使用
+## 在 Grok Build 中使用
 
 **方式 A：命令行添加**
 
 ```bash
-grok mcp add tokennova -- env TOKENNOVA_ENV=sandbox TOKENNOVA_SID=你的SID TOKENNOVA_KEY_ID=你的KeyID TOKENNOVA_SECRET_KEY=你的密钥 npx -y tsx /绝对路径/tokennova-mcp/src/index.ts
+grok mcp add tokennova -- env TOKENNOVA_ENV=sandbox TOKENNOVA_SID=你的SID TOKENNOVA_KEY_ID=你的KeyID TOKENNOVA_SECRET_KEY=你的密钥 npx -y tokennova-mcp
 ```
 
-或先 build 再运行：
+**方式 B：写配置文件（推荐）**
 
-```bash
-npm run build
-grok mcp add tokennova -- env TOKENNOVA_SID=... TOKENNOVA_KEY_ID=... TOKENNOVA_SECRET_KEY=... node /绝对路径/tokennova-mcp/dist/index.js
-```
-
-**方式 B：写配置文件（推荐团队共享）**
-
-在项目根目录创建 `.cursor/mcp.json` 或 `.mcp.json`：
-
-```json
-{
-  "mcpServers": {
-    "tokennova": {
-      "command": "npx",
-      "args": ["-y", "tsx", "/绝对路径/tokennova-mcp/src/index.ts"],
-      "env": {
-        "TOKENNOVA_ENV": "sandbox",
-        "TOKENNOVA_SID": "S005395",
-        "TOKENNOVA_KEY_ID": "你的KeyID",
-        "TOKENNOVA_SECRET_KEY": "你的32位密钥",
-        "TOKENNOVA_SIGN_TYPE": "SHA256",
-        "TOKENNOVA_WEBHOOK": "https://your-webhook.example.com/tokennova"
-      }
-    }
-  }
-}
-```
-
-> 密钥请勿提交到 git。可把真实值放在本机全局配置，或使用环境变量引用。
-
-### 4. 在 Claude Desktop / Cursor 等中使用
-
-配置格式与上面类似，把 `command` + `args` + `env` 写入对应客户端的 MCP 配置即可。
+在项目根目录创建 `.cursor/mcp.json` 或 `.mcp.json`，内容同上「方式一」。
 
 ## 开发调试
 
 ```bash
-# 直接用 tsx 跑（推荐开发）
 npm run dev
-
-# 或编译后跑
-npm run build
-npm start
+# 或
+npm run build && npm start
 ```
-
-MCP 通过 stdio 通信，直接终端运行时会等待客户端连接。
 
 ## 安全提示
 
